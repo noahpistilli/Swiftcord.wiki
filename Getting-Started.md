@@ -101,6 +101,7 @@ Some events are labeled as `privileged`. To use those intents, you need to enabl
 
 All the intents and descriptions are below
 ```swift
+public enum Intents: Int {
     /// Events on channel/guild updates, creations and deletions. This is required for events to send back the channel an event took place in.
     case guilds = 1
     
@@ -147,6 +148,7 @@ All the intents and descriptions are below
     
     /// Events on when an event is created, edited or deleted in a guild
     case guildScheduledEvents = 65536
+}
 ```
 
 ### Example on how to use Intents
