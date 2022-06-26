@@ -1,27 +1,33 @@
-# Welcome to the Sword wiki!
+# Welcome to the Swiftcord wiki!
 
-Sword is a wrapper for Discord's Bot API. It aims to be clean and simple as possible.
+Swiftcord is a wrapper for Discord's Bot API. It aims to be clean and simple as possible.
 
-Here you can find examples on how to use the many features Sword provides.
+Here you can find examples on how to use the many features Swiftcord provides.
 
 > If you would like to contribute to the wiki, contact Sketch#4374 on Discord.
 
 ## Basic Message Listener
 ```swift
-import Sword
+import Swiftcord
 
-let bot = Sword(token: "Super secret token here")
+let bot = Swiftcord(token: "Your bot token here")
 
-bot.setIntents(intents: .guilds, .guildMessages)
+// Set activity if wanted
+let activity = Activities(name: "with Swiftcord!", type: .playing)
+bot.editStatus(status: .online, activity: activity)
 
-bot.on(.messageCreate) { data in
-    let msg = data as! Message
+// Set intents which are required for listening to messages
+bot.setIntents(intents: .guildMessages)
 
-    if msg.content = "+test" {
-        msg.reply(with: "Testing message listener with Sword!")
+class MyBot: ListenerAdapter {
+  override func onMessageCreate(event: Message) async {
+    if msg.content == "!ping" {
+      try! await msg.reply(with: "Pong!")
     }
+  }
 }
 
+bot.addListeners(MyBot())
 bot.connect()
 ```
 
